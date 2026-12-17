@@ -893,6 +893,22 @@
  .blog-index{padding:calc(var(--nav-h) + 64px) 40px 96px;background:var(--marble);min-height:80vh;}
  @media(max-width:900px){.post-hero,.post-body,.post-img,.blog-index{padding-left:24px;padding-right:24px;}.blog-grid{grid-template-columns:1fr;}.post-cta{margin-left:24px;margin-right:24px;}}
 
+  /* looping background videos */
+  #hero{position:relative;overflow:hidden;isolation:isolate;}
+  .bg-videos{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);}
+  .bg-videos video{width:100%;height:100%;object-fit:cover;display:block;}
+  .bg-videos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,19,15,.78) 0%,rgba(22,19,15,.55) 45%,rgba(22,19,15,.85) 100%);}
+  @media(max-width:700px){.bg-videos{grid-template-columns:1fr;}.bg-videos video:nth-child(2){display:none;}}
+  @media(prefers-reduced-motion:reduce){.bg-videos video{display:none;}}
+  #videos{position:relative;overflow:hidden;isolation:isolate;}
+  #videos .bg-videos::after{background:rgba(22,19,15,.72);}
+  .more-work{padding:96px 40px;background:var(--marble);}
+  .more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1200px;margin:0 auto;}
+  .more-grid a{display:block;aspect-ratio:1/1;overflow:hidden;background:var(--ink);}
+  .more-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+  .more-grid a:hover img{transform:scale(1.05);}
+  @media(max-width:900px){.more-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:560px){.more-work{padding:64px 16px;}.more-grid{grid-template-columns:repeat(2,1fr);gap:8px;}}
   .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1100px;margin:0 auto;}
   .video-card{background:var(--ink);border-radius:2px;overflow:hidden;}
   .video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover;}
@@ -960,6 +976,7 @@
 
   <!-- ── Hero ── -->
   <section id="hero">
+    <div class="bg-videos" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/images/video-walkthrough-poster.jpg"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video><video autoplay muted loop playsinline preload="metadata" poster="/images/video-tour-poster.jpg"><source src="/videos/project-tour.mp4" type="video/mp4"></video></div>
     <div class="hero-headline">
       <p class="hero-eyebrow">Orange County, Rockland County &amp; North Jersey</p>
       <h1>Dynamic Tile &amp; Stone</h1>
@@ -1116,6 +1133,7 @@
 
   <!-- ── Videos ── -->
   <section id="videos" style="padding:96px 40px;background:var(--ink);">
+    <div class="bg-videos" aria-hidden="true"><video autoplay muted loop playsinline preload="none" poster="/images/video-walkthrough-poster.jpg"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video><video autoplay muted loop playsinline preload="none" poster="/images/video-tour-poster.jpg"><source src="/videos/project-tour.mp4" type="video/mp4"></video></div>
     <div class="section-header">
       <p class="eyebrow" style="color:var(--bronze);">Video gallery</p>
       <h2 style="color:var(--marble);">See the work in motion.</h2>
@@ -1123,11 +1141,11 @@
     </div>
     <div class="video-grid">
       <figure class="video-card">
-        <video controls playsinline preload="none" poster="/images/video-walkthrough-poster.jpg" aria-label="Project walkthrough video"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video>
+        <video controls loop muted playsinline preload="none" poster="/images/video-walkthrough-poster.jpg" aria-label="Project walkthrough video"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video>
         <p>Project walkthrough</p>
       </figure>
       <figure class="video-card">
-        <video controls playsinline preload="none" poster="/images/video-tour-poster.jpg" aria-label="Project tour video"><source src="/videos/project-tour.mp4" type="video/mp4"></video>
+        <video controls loop muted playsinline preload="none" poster="/images/video-tour-poster.jpg" aria-label="Project tour video"><source src="/videos/project-tour.mp4" type="video/mp4"></video>
         <p>Project tour</p>
       </figure>
     </div>
@@ -1176,6 +1194,16 @@
         <div class="testimonial-author">— The DeLuca Family, Middletown, NY</div>
       </div>
     </div>
+  </section>
+
+  <!-- ── More of our work ── -->
+  <section class="more-work" id="more-work">
+    <div class="section-header">
+      <p class="eyebrow">More of our work</p>
+      <h2>Every project, finished right.</h2>
+      <p>A few more recent installations from our crew.</p>
+    </div>
+    <div class="more-grid"><a href="/images/IMG_6462.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6462.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6464.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6464.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/tiles-80.jpeg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/tiles-80.jpeg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/tiles-82.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/tiles-82.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/tiles-95.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/tiles-95.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/tiles-97.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/tiles-97.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/tiles-98.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/tiles-98.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6466.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6466.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6463.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6463.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6473.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6473.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6460.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6460.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a><a href="/images/IMG_6467.jpg" target="_blank" rel="noopener" aria-label="Open project photo"><img src="/images/IMG_6467.jpg" alt="Tile and stone project by Dynamic Tile &amp; Stone" loading="lazy"></a></div>
   </section>
 
   <!-- ── CTA / Contact ── -->
