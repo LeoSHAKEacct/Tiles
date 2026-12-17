@@ -894,7 +894,8 @@
  @media(max-width:900px){.post-hero,.post-body,.post-img,.blog-index{padding-left:24px;padding-right:24px;}.blog-grid{grid-template-columns:1fr;}.post-cta{margin-left:24px;margin-right:24px;}}
 
   /* looping background videos */
-  #hero{position:relative;overflow:hidden;isolation:isolate;}
+  #hero{position:relative;overflow:hidden;isolation:isolate;justify-content:center;}
+  #hero .hero-headline{max-width:760px;padding-bottom:56px;}
   .bg-videos{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);}
   .bg-videos video{width:100%;height:100%;object-fit:cover;display:block;}
   .bg-videos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,19,15,.78) 0%,rgba(22,19,15,.55) 45%,rgba(22,19,15,.85) 100%);}
@@ -981,23 +982,6 @@
       <p class="hero-eyebrow">Orange County, Rockland County &amp; North Jersey</p>
       <h1>Dynamic Tile &amp; Stone</h1>
       <p class="hero-subhead">Dynamic Tile &amp; Stone is a premier tile and stone contractor in Hudson Valley, NY. We specialize in high-quality installation services for residential and commercial projects.</p>
-    </div>
-
-    <div class="hero-grid">
-      <!-- Left tile grid (30 cells) -->
-      <div class="tile-col" id="tile-col-left" aria-hidden="true"></div>
-
-      <!-- Center hero image -->
-      <a href="#contact" class="hero-center" aria-label="View our indoor pool work — scroll to contact">
-        <img src="images/tiles-99.jpg" alt="Indoor pool tile installation by Dynamic Tile &amp; Stone" />
-        <div class="hero-center-overlay">
-          <span class="hero-center-label">Indoor Pool &amp; Spa</span>
-          <span class="hero-center-cta">Get a Quote</span>
-        </div>
-      </a>
-
-      <!-- Right tile grid (30 cells) -->
-      <div class="tile-col" id="tile-col-right" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -1374,8 +1358,6 @@
         }
       }
 
-      buildTileGrid(document.getElementById('tile-col-left'),  10);
-      buildTileGrid(document.getElementById('tile-col-right'), 10);
 
       // ── Gallery masonry ─────────────────────────────────────────
       var masonry = document.getElementById('gallery-masonry');
