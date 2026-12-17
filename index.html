@@ -894,13 +894,17 @@
  @media(max-width:900px){.post-hero,.post-body,.post-img,.blog-index{padding-left:24px;padding-right:24px;}.blog-grid{grid-template-columns:1fr;}.post-cta{margin-left:24px;margin-right:24px;}}
 
   /* looping background videos */
-  #hero{position:relative;overflow:hidden;isolation:isolate;justify-content:center;}
+  #hero{position:relative;overflow:hidden;isolation:isolate;justify-content:flex-start;}
   #hero .hero-headline{max-width:760px;padding-bottom:56px;}
   .bg-videos{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);}
   .bg-videos video{width:100%;height:100%;object-fit:cover;display:block;}
   .bg-videos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,19,15,.78) 0%,rgba(22,19,15,.55) 45%,rgba(22,19,15,.85) 100%);}
   @media(max-width:700px){.bg-videos{grid-template-columns:1fr;}.bg-videos video:nth-child(2){display:none;}}
   @media(prefers-reduced-motion:reduce){.bg-videos video{display:none;}}
+  #hero #stats{background:transparent;border-top:1px solid rgba(255,255,255,.18);border-bottom:none;margin-top:auto;}
+  #hero #stats .stat{border-right-color:rgba(255,255,255,.15);}
+  #hero #stats .stat-label{color:var(--travertine);opacity:.8;}
+  .bg-videos{grid-template-columns:1fr !important;}
   #videos{position:relative;overflow:hidden;isolation:isolate;}
   #videos .bg-videos::after{background:rgba(22,19,15,.72);}
   .more-work{padding:96px 40px;background:var(--marble);}
@@ -977,15 +981,12 @@
 
   <!-- ── Hero ── -->
   <section id="hero">
-    <div class="bg-videos" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/images/video-walkthrough-poster.jpg"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video><video autoplay muted loop playsinline preload="metadata" poster="/images/video-tour-poster.jpg"><source src="/videos/project-tour.mp4" type="video/mp4"></video></div>
+    <div class="bg-videos" aria-hidden="true"><video class="seq-video" autoplay muted playsinline preload="auto" poster="/images/video-walkthrough-poster.jpg" data-srcs="/videos/project-walkthrough.mp4,/videos/project-tour.mp4" src="/videos/project-walkthrough.mp4"></video></div>
     <div class="hero-headline">
       <p class="hero-eyebrow">Orange County, Rockland County &amp; North Jersey</p>
       <h1>Dynamic Tile &amp; Stone</h1>
       <p class="hero-subhead">Dynamic Tile &amp; Stone is a premier tile and stone contractor in Hudson Valley, NY. We specialize in high-quality installation services for residential and commercial projects.</p>
     </div>
-  </section>
-
-  <!-- ── Stats bar ── -->
   <div id="stats" role="region" aria-label="Company highlights">
     <div class="stat">
       <div class="stat-number">500+</div>
@@ -1004,7 +1005,9 @@
       <div class="stat-label">Licensed &amp; Insured</div>
     </div>
   </div>
+  </section>
 
+  <!-- ── Stats bar ── -->
   <!-- ── Services ── -->
   <section id="services">
     <div class="section-header">
@@ -1117,7 +1120,7 @@
 
   <!-- ── Videos ── -->
   <section id="videos" style="padding:160px 40px;background:var(--ink);">
-    <div class="bg-videos" aria-hidden="true"><video autoplay muted loop playsinline preload="none" poster="/images/video-walkthrough-poster.jpg"><source src="/videos/project-walkthrough.mp4" type="video/mp4"></video><video autoplay muted loop playsinline preload="none" poster="/images/video-tour-poster.jpg"><source src="/videos/project-tour.mp4" type="video/mp4"></video></div>
+    <div class="bg-videos" aria-hidden="true"><video class="seq-video" autoplay muted playsinline preload="none" poster="/images/video-walkthrough-poster.jpg" data-srcs="/videos/project-walkthrough.mp4,/videos/project-tour.mp4" src="/videos/project-walkthrough.mp4"></video></div>
     <div class="section-header">
       <p class="eyebrow" style="color:var(--bronze);">Video gallery</p>
       <h2 style="color:var(--marble);">See the work in motion.</h2>
@@ -1447,6 +1450,19 @@
 
     }());
 
+  </script>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.seq-video').forEach(function(v){
+      var srcs=v.getAttribute('data-srcs').split(','),i=0;
+      v.addEventListener('ended',function(){i=(i+1)%srcs.length;v.src=srcs[i];v.play().catch(function(){});});
+      if(v.preload==='none'&&'IntersectionObserver' in window){
+        v.removeAttribute('autoplay');v.pause();
+        new IntersectionObserver(function(e,o){if(e[0].isIntersecting){v.play().catch(function(){});o.disconnect();}}).observe(v);
+      }
+    });
+  })();
   </script>
 </body>
 </html>
